@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание - Aqbobek Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .schedule-table { width: 100%; border-collapse: collapse; margin-top: 10px; background: white; border-radius: 12px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .schedule-table th, .schedule-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .schedule-table th { background: var(--primary); color: white; font-weight: 500; }
+        .day-header { background: #eef2f7; font-weight: bold; color: var(--primary); font-size: 1.1rem; }
+        .tag { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+        .tag-normal { background: #e0f2f1; color: #00695c; }
+        .tag-replacement { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .tag-exam { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .time-col { color: #666; font-family: monospace; width: 120px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Aqbobek Portal</h2>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="subject-details.html">Оценки</a>
+            <a href="schedule.html" class="active">Расписание</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <h1>📅 Расписание занятий: 10 "А"</h1>
+            <span style="background: #e2e8f0; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">2-я четверть</span>
+        </header>
+
+        <section class="card">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Время</th>
+                        <th>Предмет</th>
+                        <th>Кабинет</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="day-header"><td colspan="5">Понедельник</td></tr>
+                    <tr><td>1</td><td class="time-col">08:30 - 09:15</td><td>Алгебра</td><td>304</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+                    <tr><td>2</td><td class="time-col">09:25 - 10:10</td><td>Физика</td><td>102</td><td><span class="tag tag-replacement">Замена</span></td></tr>
+                    <tr><td>3</td><td class="time-col">10:20 - 11:05</td><td>Русский язык</td><td>205</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+
+                    <tr class="day-header"><td colspan="5">Вторник</td></tr>
+                    <tr><td>1</td><td class="time-col">08:30 - 09:15</td><td>Английский (IELTS)</td><td>405</td><td><span class="tag tag-exam">СОР</span></td></tr>
+                    <tr><td>2</td><td class="time-col">09:25 - 10:10</td><td>Геометрия</td><td>304</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+                    <tr><td>3</td><td class="time-col">10:20 - 11:05</td><td>История Казахстана</td><td>210</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+
+                    <tr class="day-header"><td colspan="5">Среда</td></tr>
+                    <tr><td>1</td><td class="time-col">08:30 - 09:15</td><td>Информатика</td><td>Комп. класс</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+                    <tr><td>2</td><td class="time-col">09:25 - 10:10</td><td>Химия</td><td>Лаборатория</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+                    <tr><td>3</td><td class="time-col">10:20 - 11:05</td><td>Биология</td><td>108</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+
+                    <tr class="day-header"><td colspan="5">Четверг</td></tr>
+                    <tr><td>1</td><td class="time-col">08:30 - 09:15</td><td>Физическая культура</td><td>Спортзал</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+                    <tr><td>2</td><td class="time-col">09:25 - 10:10</td><td>Казахская литература</td><td>202</td><td><span class="tag tag-replacement">Библиотека</span></td></tr>
+                    <tr><td>3</td><td class="time-col">10:20 - 11:05</td><td>Алгебра (Практика)</td><td>304</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+
+                    <tr class="day-header"><td colspan="5">Пятница</td></tr>
+                    <tr><td>1</td><td class="time-col">08:30 - 09:15</td><td>География</td><td>401</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+                    <tr><td>2</td><td class="time-col">09:25 - 10:10</td><td>Английский (IELTS)</td><td>405</td><td><span class="tag tag-normal">Обычный</span></td></tr>
+                    <tr><td>3</td><td class="time-col">10:20 - 11:05</td><td>Самопознание</td><td>Актовый зал</td><td><span class="tag tag-exam">Мероприятие</span></td></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>

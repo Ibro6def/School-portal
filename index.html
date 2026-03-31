@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqbobek Portal - MVP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<div id="login-screen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#1a1a2e; z-index:10000; display:flex; align-items:center; justify-content:center; flex-direction:column; color:white; font-family: sans-serif;">
+    <h1 style="margin-bottom: 10px;">Aqbobek Portal</h1>
+    <p style="color: #94a3b8; margin-bottom: 30px;">Выберите профиль для входа в систему</p>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 500px;">
+        <button onclick="setRole('student')" style="padding:20px; cursor:pointer; background:#3498db; color:white; border:none; border-radius:10px; font-weight:bold;">Ученик</button>
+        <button onclick="setRole('teacher')" style="padding:20px; cursor:pointer; background:#e67e22; color:white; border:none; border-radius:10px; font-weight:bold;">Учитель</button>
+        <button onclick="setRole('parent')" style="padding:20px; cursor:pointer; background:#2ecc71; color:white; border:none; border-radius:10px; font-weight:bold;">Родитель</button>
+        <button onclick="setRole('admin')" style="padding:20px; cursor:pointer; background:#9b59b6; color:white; border:none; border-radius:10px; font-weight:bold;">Администрация</button>
+    </div>
+</div>
+
+<button onclick="logout()" style="margin-top:20px; background:none; border:1px solid #fff; color:white; cursor:pointer; opacity:0.5;">Сменить роль</button>
+<body>
+    
+
+    <div class="sidebar">
+        <h2 id="role-title">Aqbobek Portal</h2>
+        <nav>
+            <a href="index.html" class="active">Главная</a>
+            <a href="subject-details.html">Оценки</a>
+            <a href="schedule.html">Расписание</a>
+        </nav>
+    
+        <button onclick="logout()" style="margin-top: 50px; background: rgba(255,255,255,0.1); border: 1px solid #fff; color: white; padding: 8px; border-radius: 5px; cursor: pointer; width: 100%;">
+            🚪 Сменить роль
+        </button>
+    </div>
+
+    <div class="main-content">
+        <section id="goals" class="card">
+            <h3>🎯 Мои цели на четверть</h3>
+            <div class="goal-input">
+                <input type="text" id="goalText" placeholder="Например: Подтянуть Алгебру до 5...">
+                <button onclick="addGoal()">Добавить</button>
+            </div>
+            <ul id="goalList">
+                <li>Подготовиться к IELTS на 6.0</li>
+            </ul>
+        </section>
+
+        <section id="rating" class="card">
+            <h3>🏆 Топ-5 Учеников (по GPA)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Место</th>
+                        <th>Имя</th>
+                        <th>GPA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="top-1"><td>1</td><td>Арман И.</td><td>4.95</td></tr>
+                    <tr><td>2</td><td>Мария С.</td><td>4.88</td></tr>
+                    <tr class="highlight-me"><td>3</td><td>Ибраһим Ж.</td><td>4.82</td></tr> 
+                    <tr><td>4</td><td>Алина В.</td><td>4.75</td></tr>
+                    <tr><td>5</td><td>Тимур А.</td><td>4.70</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="academic-performance" class="card">
+            <h3>📊 Текущая успеваемость</h3>
+            <p class="subtitle">ФО, СОР и СОЧ по предметам</p>
+            <div class="subjects-grid">
+                <div class="subject-card" onclick="location.href='subject-details.html'">
+                    <h4>Алгебра</h4>
+                    <div class="marks">
+                        <span>ФО: 10, 9, 10</span>
+                        <span>СОР: 18/20</span>
+                        <span>СОЧ: —</span>
+                    </div>
+                    <div class="gpa-tag">GPA: 4.8</div>
+                </div>
+                <div class="subject-card" onclick="location.href='subject-details.html'">
+                    <h4>Физика</h4>
+                    <div class="marks">
+                        <span>ФО: 8, 10, 7</span>
+                        <span>СОР: 15/20</span>
+                        <span>СОЧ: —</span>
+                    </div>
+                    <div class="gpa-tag">GPA: 4.2</div>
+                </div>
+                <div class="subject-card" onclick="location.href='subject-details.html'">
+                    <h4>Английский</h4>
+                    <div class="marks">
+                        <span>ФО: 10, 10, 10</span>
+                        <span>СОР: 20/20</span>
+                        <span>СОЧ: —</span>
+                    </div>
+                    <div class="gpa-tag">GPA: 5.0</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <button class="ai-widget-btn" onclick="toggleAIChat()">🤖</button>
+
+    <div class="ai-chat-window" id="aiChatWindow" style="display: none;">
+        <div class="ai-chat-header">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                <h4>Aqbobek AI Наставник</h4>
+            </div>
+            <button class="close-chat" onclick="toggleAIChat()">×</button>
+        </div>
+
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="message ai">
+                Привет, Ибраһим! 👋 Я проанализировал твою успеваемость.
+                Вижу, что по Английскому у тебя отличный GPA (5.0), а по Физике стоит подтянуться.
+                Чем могу помочь?
+            </div>
+        </div>
+
+        <div class="ai-typing" id="aiTyping" style="display: none;">AI анализирует данные...</div>
+
+        <div class="ai-chat-input">
+            <input type="text" id="aiUserInput" placeholder="Спроси совета по учебе...">
+            <button onclick="sendUserMsg()">→</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function addGoal() {
+            const input = document.getElementById('goalText');
+            if (input.value.trim() !== "") {
+                const li = document.createElement('li');
+                li.textContent = input.value;
+                document.getElementById('goalList').appendChild(li);
+                input.value = "";
+            }
+        }
+
+        function toggleAIChat() {
+            const chat = document.getElementById('aiChatWindow');
+            chat.style.display = (chat.style.display === 'none' || chat.style.display === '') ? 'flex' : 'none';
+        }
+
+        async function sendUserMsg() {
+            const input = document.getElementById('aiUserInput');
+            const chatBody = document.getElementById('aiChatBody');
+            const typingIndicator = document.getElementById('aiTyping');
+            const userText = input.value.trim();
+
+            if (userText !== "") {
+                // Добавляем сообщение пользователя на экран
+                appendMessage(userText, 'user');
+                input.value = "";
+
+                // Показываем индикатор загрузки
+                typingIndicator.style.display = 'block';
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                try {
+                    // Отправляем запрос на ваш сервер (Node.js)
+                    const response = await fetch('http://localhost:3000/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: userText })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    // Добавляем ответ ИИ
+                    appendMessage(data.reply, 'ai');
+                } catch (error) {
+                    appendMessage("Извини, сервер временно недоступен. Проверь соединение.", 'ai');
+                    console.error("Error:", error);
+                } finally {
+                    typingIndicator.style.display = 'none';
+                }
+            }
+        }
+
+        function appendMessage(text, type) {
+            const chatBody = document.getElementById('aiChatBody');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${type}`;
+            msgDiv.innerText = text;
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    </script>
+</body>
+</html>
